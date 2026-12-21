@@ -144,6 +144,10 @@ app.post('/api/gemini/crop-doctor', async (req: Request, res: Response): Promise
       res.status(400).json({ error: 'Image base64 data is required.' });
       return;
     }
+    if (/^https?:\/\//i.test(imageBase64.trim())) {
+      res.status(400).json({ error: 'Please upload an image file (base64 data URI), not a remote URL.' });
+      return;
+    }
 
     // Extract MIME type from data URI if present, otherwise use provided mimeType or default
     let detectedMimeType = typeof mimeType === 'string' && mimeType.startsWith('image/') ? mimeType : 'image/jpeg';
@@ -336,7 +340,23 @@ app.get('/api/weather', async (req: Request, res: Response): Promise<void> => {
     if (!weatherResp.ok) {
       throw new Error(`Open-Meteo returned status ${weatherResp.status}`);
     }
-    const data = await weatherResp.json();
+    const data = (await weatherResp.json()) as {
+      current?: Record<string, number>;
+      daily?: {
+        time?: string[];
+        temperature_2m_max?: number[];
+        temperature_2m_min?: number[];
+        precipitation_sum?: number[];
+        precipitation_probability_max?: number[];
+        wind_speed_10m_max?: number[];
+        et0_fao_evapotranspiration?: number[];
+        weather_code?: number[];
+      };
+      hourly?: {
+        soil_temperature_0cm?: number[];
+        soil_moisture_0_to_1cm?: number[];
+      };
+    };
 
     const current = data.current || {};
     const daily = data.daily || {};
