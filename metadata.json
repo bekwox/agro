@@ -1,0 +1,6 @@
+{
+  "name": "AgroYordam AI",
+  "description": "Smart Agriculture. Better Soil. Higher Yields. Global AI-powered agriculture platform for farmers, agronomists, and agricultural enterprises founded by Eraliyev Muhammadjon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
